@@ -1,0 +1,208 @@
+/* ===== 陈怡的工作台 · 温柔治愈 + 明亮活力 ===== */
+:root{
+  --bg1:#FFF6F1; --bg2:#EFF6F2; --bg3:#F3EEFB;
+  --card:#FFFFFF; --ink:#3a3a44; --muted:#8a8a99; --line:#efe9e4;
+  --shadow:0 8px 28px rgba(180,160,150,.18);
+  --shadow-sm:0 3px 12px rgba(180,160,150,.14);
+  --radius:20px;
+  --c-en:#FF9E80;      /* 英语 珊瑚 */
+  --c-fit:#5FC79A;     /* 健身 薄荷绿 */
+  --c-proj:#6BA8F5;    /* 项目 蓝 */
+  --c-create:#B388EB;  /* 创作 紫 */
+  --c-money:#F4B740;   /* 搞钱 金 */
+  --c-soft:#FFD8C2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -5%, #FFE9DE 0%, transparent 50%),
+    radial-gradient(1000px 600px at 95% 0%, #E3F1FF 0%, transparent 45%),
+    radial-gradient(900px 700px at 80% 100%, #EDE3FB 0%, transparent 50%),
+    linear-gradient(135deg,var(--bg1),var(--bg2));
+  background-attachment:fixed;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ===== 顶部外壳 ===== */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(10px);
+  background:rgba(255,255,255,.66);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{
+  max-width:1180px;margin:0 auto;padding:14px 22px;
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.5px}
+.brand .logo{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:20px;
+  background:linear-gradient(135deg,#FFB199,#FF8FA3);box-shadow:var(--shadow-sm);
+}
+.greet{flex:1;min-width:200px}
+.greet .hi{font-size:20px;font-weight:800}
+.greet .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.clockbox{text-align:right;min-width:150px}
+.clockbox .time{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.clockbox .date{color:var(--muted);font-size:13px}
+.quote{
+  max-width:1180px;margin:0 auto;padding:0 22px 12px;
+  color:#a07c8e;font-size:13.5px;font-style:italic;
+  display:flex;align-items:center;gap:8px;
+}
+.quote::before{content:"“";font-size:22px;color:var(--c-en);font-style:normal;font-weight:800}
+
+/* ===== 布局 ===== */
+.layout{max-width:1180px;margin:18px auto;padding:0 22px 60px;display:flex;gap:22px;align-items:flex-start}
+.sidebar{
+  width:210px;flex:0 0 210px;position:sticky;top:120px;
+  background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:14px;display:flex;flex-direction:column;gap:6px;
+}
+.nav-btn{
+  display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  border:none;background:transparent;cursor:pointer;
+  padding:11px 13px;border-radius:13px;font-size:14.5px;font-weight:600;color:var(--ink);
+  transition:.18s;
+}
+.nav-btn .ico{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;background:#f4efeb}
+.nav-btn:hover{background:#faf4f0}
+.nav-btn.active{background:linear-gradient(135deg,#fff,#fff);box-shadow:var(--shadow-sm);color:#222}
+.nav-btn.active .ico{transform:scale(1.05)}
+.nav-btn[data-k="overview"].active{outline:2px solid var(--c-soft)}
+.nav-btn[data-k="english"].active .ico{background:#FFE6DC;color:var(--c-en)}
+.nav-btn[data-k="fitness"].active .ico{background:#DBF5EA;color:var(--c-fit)}
+.nav-btn[data-k="projects"].active .ico{background:#E0EDFD;color:var(--c-proj)}
+.nav-btn[data-k="create"].active .ico{background:#F0E6FB;color:var(--c-create)}
+.nav-btn[data-k="money"].active .ico{background:#FDF0CE;color:var(--c-money)}
+.side-foot{margin-top:8px;border-top:1px dashed var(--line);padding-top:10px;display:flex;flex-direction:column;gap:6px}
+.mini-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-size:12.5px;cursor:pointer;color:var(--muted);font-weight:600}
+.mini-btn:hover{color:var(--ink);border-color:#e2d8d0}
+
+.main{flex:1;min-width:0}
+.page-title{font-size:22px;font-weight:800;margin:4px 0 2px;display:flex;align-items:center;gap:10px}
+.page-desc{color:var(--muted);font-size:13.5px;margin-bottom:16px}
+
+/* ===== 卡片/网格 ===== */
+.grid{display:grid;gap:16px}
+.cols-2{grid-template-columns:1fr 1fr}
+.cols-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.card h3{margin:0 0 12px;font-size:15.5px;display:flex;align-items:center;gap:8px}
+.card h3 .tag{font-size:11px;font-weight:700;color:#fff;background:var(--c-en);padding:2px 8px;border-radius:20px}
+.panel{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-bottom:16px}
+
+/* 统计卡 */
+.stat{background:var(--card);border-radius:18px;box-shadow:var(--shadow-sm);padding:16px 18px;position:relative;overflow:hidden}
+.stat .num{font-size:30px;font-weight:800;line-height:1}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:6px}
+.stat .emo{position:absolute;right:12px;top:10px;font-size:26px;opacity:.85}
+.stat.en{border-top:3px solid var(--c-en)}
+.stat.fit{border-top:3px solid var(--c-fit)}
+.stat.proj{border-top:3px solid var(--c-proj)}
+.stat.create{border-top:3px solid var(--c-create)}
+.stat.money{border-top:3px solid var(--c-money)}
+
+/* 表单 */
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+input,textarea,select{
+  font-family:inherit;font-size:14px;color:var(--ink);
+  border:1px solid var(--line);border-radius:11px;padding:9px 12px;background:#fffdfc;outline:none;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--c-en);box-shadow:0 0 0 3px rgba(255,158,128,.15)}
+input.flex,textarea.flex{flex:1;min-width:120px}
+textarea{width:100%;resize:vertical;min-height:70px}
+label.fld{font-size:12.5px;color:var(--muted);display:block;margin:8px 0 3px;font-weight:600}
+
+.btn{
+  border:none;cursor:pointer;border-radius:11px;padding:9px 16px;font-size:14px;font-weight:700;
+  background:linear-gradient(135deg,#FFB199,#FF8FA3);color:#fff;box-shadow:var(--shadow-sm);transition:.15s;
+}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:6px 11px;font-size:12.5px}
+.btn.green{background:linear-gradient(135deg,#7BE0B0,#4FC79A)}
+.btn.blue{background:linear-gradient(135deg,#8FC0FF,#5FA0F5)}
+.btn.purple{background:linear-gradient(135deg,#C9A6F5,#A877EB)}
+.btn.gold{background:linear-gradient(135deg,#FFD479,#F4B740);color:#5a4500}
+
+/* 列表项 */
+.list{display:flex;flex-direction:column;gap:10px}
+.item{
+  border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:#fffdfc;
+  display:flex;gap:12px;align-items:flex-start;transition:.15s;
+}
+.item:hover{box-shadow:var(--shadow-sm)}
+.item .body{flex:1;min-width:0}
+.item .t{font-weight:700;font-size:14.5px;word-break:break-word}
+.item .m{color:var(--muted);font-size:12.5px;margin-top:3px;word-break:break-word}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px;margin-right:5px}
+.chip.en{background:#FFE6DC;color:#e0643f}
+.chip.soft{background:#eef0f4;color:#6b7280}
+.chip.fit{background:#DBF5EA;color:#2f9c72}
+.chip.proj{background:#E0EDFD;color:#3a7fd6}
+.chip.create{background:#F0E6FB;color:#8a4fd0}
+.chip.money{background:#FDF0CE;color:#b9841a}
+.icon-btn{border:none;background:transparent;cursor:pointer;font-size:15px;color:var(--muted);padding:4px 6px;border-radius:8px}
+.icon-btn:hover{background:#f4efeb;color:#e0594f}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:22px 0}
+
+/* 进度条 */
+.bar{height:9px;border-radius:20px;background:#f0eae6;overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#8FC0FF,#5FA0F5)}
+
+/* 单词掌握度 */
+.mastery{display:flex;gap:6px}
+.mbtn{flex:1;border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 0;font-size:12px;font-weight:700;cursor:pointer;color:var(--muted)}
+.mbtn.on0{background:#f1e9e6;color:#b08978;border-color:#e7d8d1}
+.mbtn.on1{background:#FFF0D6;color:#c98a1e;border-color:#f3dcae}
+.mbtn.on2{background:#DBF5EA;color:#2f9c72;border-color:#bfead6}
+
+/* 健身日历 */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .d{aspect-ratio:1;border-radius:9px;background:#faf5f1;display:grid;place-items:center;font-size:12px;color:var(--muted);position:relative}
+.cal .d.on{background:linear-gradient(135deg,#7BE0B0,#4FC79A);color:#fff;font-weight:700}
+.cal .d.today{outline:2px solid var(--c-en);outline-offset:1px}
+.cal .wd{font-size:11px;color:var(--muted);text-align:center;font-weight:700}
+
+/* 赛道阶段 */
+.stage{display:inline-flex;gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.stage span{padding:3px 9px;font-size:11px;font-weight:700;color:var(--muted);background:#fff}
+.stage span.on{color:#fff}
+.stage .s0.on{background:#cbb8e8}.stage .s1.on{background:#7aa9f0}.stage .s2.on{background:#5fc79a}.stage .s3.on{background:#f4b740;color:#5a4500}
+
+/* 工具箱卡片 */
+.tool{background:#fffdfc;border:1px solid var(--line);border-radius:14px;padding:14px}
+.tool h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:7px}
+.tool .out{font-size:13px;background:#faf5f1;border-radius:9px;padding:9px;margin-top:8px;white-space:pre-wrap;word-break:break-all;min-height:18px;color:#5a5048}
+.kbd{font-size:11px;background:#f1e9e6;border-radius:6px;padding:1px 6px;color:#9a8278}
+
+/* 赛道探索 */
+.explore li{margin:7px 0;color:var(--ink);font-size:13.5px}
+.explore .q{font-weight:700;color:var(--c-create)}
+
+/* 提示 */
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);
+  background:#3a3a44;color:#fff;padding:11px 20px;border-radius:30px;font-size:13.5px;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:.3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* 响应式 */
+@media (max-width:860px){
+  .layout{flex-direction:column}
+  .sidebar{position:static;width:100%;flex-direction:row;overflow-x:auto;gap:4px;padding:10px}
+  .sidebar .brand-mini{display:none}
+  .nav-btn{flex:0 0 auto;white-space:nowrap}
+  .nav-btn .txt{display:none}
+  .nav-btn .ico{width:38px;height:38px;font-size:18px}
+  .side-foot{flex-direction:row;margin-top:0;border-top:none;padding-top:0;border-left:1px dashed var(--line);padding-left:8px}
+  .cols-2,.cols-3{grid-template-columns:1fr}
+  .clockbox .time{font-size:22px}
+}
+.hidden{display:none!important}
